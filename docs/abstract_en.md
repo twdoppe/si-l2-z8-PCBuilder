@@ -1,0 +1,7 @@
+# PC Builder — Project Abstract
+
+1. Desktop PC buyers need to select 100% compatible hardware components within a strict budget, which today takes hours of manual specification checking or results in overpaying for pre-built retail PCs.
+2. We used 7 MySQL hardware tables (`procesory`, `karty_graficzne`, `plyty_glowne`, `pamiec_ram`, `dyski`, `pc_cases`, `power_supplies`) from open GitHub repositories and synthetic manufacturer specifications, with no train/test split since deterministic rules require no weight training (evaluated across 8 budget scenarios).
+3. We chose rule-based forward chaining because a simple `if-else` algorithm becomes unmaintainable across 7 tables and a full Cartesian search is computationally expensive, whereas rules guarantee 100% hardware compatibility.
+4. Our system reaches a 62.5% win rate (5 out of 8 cases) with an average of 15 GB VRAM in gaming and 22 CPU cores in office builds, compared with 10 GB VRAM and 18.5 CPU cores for the baseline (pre-built desktop PCs from Polish retail stores).
+5. The main limitation is that the system cannot assemble a valid build for very low budgets (1,500–4,500 PLN) and sometimes selects older, higher-TDP chip generations compared with newer retail configurations.
