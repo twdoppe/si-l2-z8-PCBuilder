@@ -109,7 +109,18 @@ Similar expert systems and configurators based on compatibility rules are widely
  2. B2B sales support and IT consulting: Rule-based systems are used by procurement departments and hardware distributors (e.g., Dell, Lenovo) to quickly create customized workstations and servers tailored to specific business and budget requirements of a client, without needing to involve a sales engineer every time.
  3. Product configurators in other industries (CPQ – Configure, Price, Quote): Analogous rule-based reasoning logic is used, among others, in the automotive industry (car configurators where choosing a specific engine enforces a particular type of gearbox and suspension) and in industry when selecting automation components.
 
-## 9. Team *(D · 8 pts)*
+ ## 9. Practitioner's Insights and Decision
+
+**Source:** Martin Zinkevich (Google), *Rules of Machine Learning*, section "Before Machine Learning" (Rule 1), <https://developers.google.com/machine-learning/guides/rules-of-ml>
+
+**What the practitioner advises:** The practitioner advises against deploying complex machine learning models at the outset, recommending instead to base the first version of a system on simple, deterministic expert rules that are easy to implement, interpretable, and provide a solid baseline.
+
+**How this looks in our project:** Our PC Builder engine operates in this exact paradigm — instead of a neural network, it uses 10 deterministic rules (including socket compatibility, PSU wattage reserve, and the Anti-Bottleneck rule), which guarantees 100% hardware compatibility, a response time under 1 s, and wins in 5 out of 8 test cases (62.5%) against pre-built retail PCs.
+
+**Our decision:** We consciously chose not to introduce ML models and kept the rule-based engine as the core of the application, because in computer hardware selection, strict compatibility constraints are more important than statistical prediction; additionally, in the documentation (Sections 5 and 7), we explicitly documented the limitations of our current database (lack of builds below 4,500 PLN and older chip generations with higher TDP).
+
+
+## 10. Team *(D · 8 pts)*
 
 
 | Person | Responsibilities |
@@ -120,7 +131,7 @@ Similar expert systems and configurators based on compatibility rules are widely
 
 Regarding roles in the project, we can say one thing — from time to time they underwent minor changes: one person helped another with creating documentation (e.g., the topic card), someone else supported work on the interface, and another person helped with the inference engine itself. Either way, everyone more or less worked in the roles established at the very beginning, not without mutual help.
 
-## 10. How to Run *(C · 4 pts)*
+## 11. How to Run *(C · 4 pts)*
 
 To run the project locally on your own computer, follow the steps below:
 
