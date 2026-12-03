@@ -109,7 +109,14 @@ Podobne systemy ekspertowe i konfiguratory oparte na regułach kompatybilności 
  2. Wsparcie sprzedaży B2B i doradztwo IT: Systemy regułowe są używane przez działy zaopatrzenia oraz dystrybutorów sprzętu (np. Dell, Lenovo) do szybkiego tworzenia spersonalizowanych stacji roboczych i serwerów pod konkretne wymagania biznesowe i budżetowe klienta, bez konieczności każdorazowego angażowania inżyniera sprzedaży.
  3. Konfiguratory produktów w innych branżach (CPQ – Configure, Price, Quote): Analogiczna logika wnioskowania regułowego stosowana jest m.in. w motoryzacji (konfiguratory samochodów, gdzie wybór określonego silnika wymusza konkretny typ skrzyni biegów i zawieszenia) oraz w przemyśle przy doborze komponentów automatyki.
 
-## 9. Zespół *(D · 8 pkt)*
+ ## 9. Uwagi praktyka i decyzja
+
+**Materiał:** Martin Zinkevich (Google), *Rules of Machine Learning*, część „Before Machine Learning” (Reguła 1), <https://developers.google.com/machine-learning/guides/rules-of-ml>
+**Co radzi praktyk:** Praktyk odradza wdrażanie skomplikowanych modeli uczenia maszynowego na starcie, zalecając zamiast tego oparcie pierwszej wersji systemu na prostych, deterministycznych regułach eksperckich, które są łatwe do wdrożenia, zrozumiałe i zapewniają solidny poziom bazowy.
+**Jak to wygląda w naszym projekcie:** Nasz silnik PC Builder działa dokładnie w tym paradygmacie – zamiast sieci neuronowej wykorzystuje 10 deterministycznych reguł (m.in. zgodność gniazd, rezerwę mocy PSU, regułę Anti-Bottleneck), co gwarantuje 100% kompatybilności części, czas odpowiedzi poniżej 1 s oraz wygraną w 5 na 8 przypadków testowych (62,5%) względem gotowych zestawów sklepowych.
+**Nasza decyzja:** Świadomie nie wprowadzaliśmy modeli ML i pozostawiliśmy silnik regułowy jako rdzeń aplikacji, ponieważ w doborze sprzętu komputerowego twarde ograniczenia kompatybilności są ważniejsze niż predykcja statystyczna; dodatkowo w dokumentacji (sekcja 5 i 7) opisaliśmy wprost ograniczenia obecnej bazy (brak zestawów poniżej 4 500 PLN oraz starsze generacje układów o wyższym TDP).
+
+## 10. Zespół *(D · 8 pkt)*
 
 
 | Osoba | Za co odpowiadała |
@@ -122,7 +129,7 @@ Podobne systemy ekspertowe i konfiguratory oparte na regułach kompatybilności 
 
 W kwestii ról w projekcie możemy powiedzieć jedno – od czasu do czasu ulegały one drobnym zmianom: jedna osoba pomagała drugiej przy tworzeniu dokumentacji (n. p. karty tematu), ktoś inny wspierał prace nad interfejsem, a kolejna osoba pomagała przy samym silniku wnioskowania. Tak czy inaczej, wszyscy mniej więcej pracowali w rolach ustalonych na samym początku, nie bez wzajemnej pomocy.
 
-## 10. Uruchomienie *(C · 4 pkt)*
+## 11. Uruchomienie *(C · 4 pkt)*
 
 Aby uruchomić projekt lokalnie na własnym komputerze, należy wykonać poniższe kroki:
 
